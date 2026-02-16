@@ -1,0 +1,113 @@
+.artistSection {
+    padding: 8rem 2rem 5rem;
+    background-color: var(--soft-beige);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.imageCol {
+    display: flex;
+    justify-content: center;
+}
+
+.imageFrame {
+    border: 2px solid var(--gold-accent);
+    padding: 1rem;
+    border-radius: 50px 0 50px 0;
+}
+
+.imagePlaceholder {
+    width: 400px;
+    height: 500px;
+    background-color: #ddd;
+    border-radius: 40px 0 40px 0;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.textCol {
+    color: var(--text-dark);
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--primary-brown);
+    margin: 0;
+    line-height: 1;
+}
+
+.role {
+    font-size: 1.2rem;
+    color: var(--gold-accent);
+    margin-bottom: 2rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.bio p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(75, 46, 42, 0.1);
+    padding-top: 2rem;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.statNumber {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-brown);
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dark);
+}
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .imagePlaceholder {
+        width: 100%;
+        max-width: 350px;
+        height: 400px;
+    }
+
+    .stats {
+        justify-content: center;
+        gap: 2rem;
+    }
+}

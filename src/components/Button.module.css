@@ -1,0 +1,43 @@
+.btn {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease;
+    display: inline-block;
+    border: 2px solid transparent;
+}
+
+.primary {
+    background-color: var(--primary-brown);
+    color: var(--white);
+    border-color: var(--primary-brown);
+}
+
+.primary:hover {
+    background-color: transparent;
+    color: var(--primary-brown);
+}
+
+.secondary {
+    background-color: transparent;
+    color: var(--primary-brown);
+    border-color: var(--primary-brown);
+}
+
+.secondary:hover {
+    background-color: var(--primary-brown);
+    color: var(--white);
+}
+
+.gold {
+    background-color: var(--gold-accent);
+    color: var(--white);
+    border-color: var(--gold-accent);
+}
+
+.gold:hover {
+    background-color: transparent;
+    color: var(--gold-accent);
+}

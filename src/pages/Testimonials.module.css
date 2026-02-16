@@ -1,0 +1,154 @@
+.testimonialSection {
+    padding: 8rem 2rem 5rem;
+    background-color: var(--cream-bg);
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.carouselContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+    width: 100%;
+}
+
+.cardWrapper {
+    width: 100%;
+    max-width: 700px;
+    height: 350px;
+    perspective: 1000px;
+}
+
+.card {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.quoteIcon {
+    font-size: 2rem;
+    color: var(--gold-accent);
+    margin-bottom: 2rem;
+    opacity: 0.3;
+}
+
+.text {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+}
+
+.stars {
+    color: var(--gold-accent);
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.2rem;
+}
+
+.author h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--primary-brown);
+    margin-bottom: 0.2rem;
+}
+
+.author span {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.navBtn {
+    background: transparent;
+    border: 1px solid var(--primary-brown);
+    color: var(--primary-brown);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.navBtn:hover {
+    background: var(--primary-brown);
+    color: var(--white);
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ddd;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.activeDot {
+    background-color: var(--primary-brown);
+}
+
+@media (max-width: 768px) {
+    .carouselContainer {
+        gap: 0.5rem;
+    }
+
+    .navBtn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.8);
+        border: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navBtn:first-child {
+        left: -10px;
+    }
+
+    .navBtn:last-child {
+        right: -10px;
+    }
+
+    .card {
+        padding: 2rem;
+    }
+
+    .text {
+        font-size: 1.1rem;
+    }
+}
