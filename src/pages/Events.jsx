@@ -1,76 +1,91 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { FaRing, FaBaby, FaBuilding, FaHollyBerry, FaHeart } from 'react-icons/fa';
 import Button from '../components/Button';
 import SectionHeader from '../components/SectionHeader';
-import SEO from '../components/SEO';
 import styles from './Events.module.css';
+
+import { EVENTS_IMAGES } from '../constants/images';
 
 const eventsList = [
     {
         id: 1,
         title: 'Weddings',
-        icon: <FaRing />,
+        image: EVENTS_IMAGES.weddings,
         desc: 'Exquisite bridal mehndi designs that tell your love story. From traditional intricate patterns to modern figures.'
     },
     {
         id: 2,
         title: 'Engagements',
-        icon: <FaHeart />,
+        image: EVENTS_IMAGES.engagements,
         desc: 'Simple yet elegant designs for your special day of commitment.'
     },
     {
         id: 3,
         title: 'Baby Showers',
-        icon: <FaBaby />,
+        image: EVENTS_IMAGES.babyShowers,
         desc: 'Celebrate motherhood with beautiful belly henna and hand designs.'
     },
     {
         id: 4,
         title: 'Festivals',
-        icon: <FaHollyBerry />,
+        image: EVENTS_IMAGES.festivals,
         desc: 'Karva Chauth, Diwali, Eid, and more. Group bookings available.'
     },
     {
         id: 5,
         title: 'Corporate Events',
-        icon: <FaBuilding />,
+        image: EVENTS_IMAGES.corporate,
         desc: 'Add a touch of tradition to your office parties and cultural events.'
     }
 ];
 
 const Events = () => {
     return (
-        <section className={styles.eventsSection}>
-            <SEO title="Event Services" description="Henna services for weddings, engravings, baby showers, festivals, and corporate events. Book Organic Strokes for your special occasions." />
+        <section className={styles.eventsSection} id="events">
             <div className={styles.container}>
-                <SectionHeader title="Event Services" subtitle="Making Memories Beautiful" />
+                <div className={styles.headerRow}>
+                    <motion.div
+                        className={styles.headerContent}
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                    >
+                        <span className={styles.eyebrow}>CELEBRATIONS</span>
+                        <h2 className={styles.title}>Henna for Every Occasion</h2>
+                    </motion.div>
+                </div>
 
-                <div className={styles.grid}>
+                <div className={styles.gridRow}>
                     {eventsList.map((event, index) => (
                         <motion.div
                             key={event.id}
-                            className={styles.card}
+                            className={styles.cardWrapper}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            whileHover={{ y: -10 }}
                         >
-                            <div className={styles.iconWrapper}>
-                                {event.icon}
+                            <div className={styles.card}>
+                                <div className={styles.imageBox}>
+                                    <img src={event.image} alt={event.title} className={styles.eventImage} />
+                                    <div className={styles.imageOverlay} />
+                                </div>
+                                <div className={styles.cardBody}>
+                                    <div className={styles.cardNum}>0{index + 1}</div>
+                                    <h3 className={styles.cardTitle}>{event.title}</h3>
+                                    <p className={styles.cardDesc}>{event.desc}</p>
+                                    <div className={styles.cardLine} />
+                                </div>
                             </div>
-                            <h3 className={styles.cardTitle}>{event.title}</h3>
-                            <p className={styles.cardDesc}>{event.desc}</p>
                         </motion.div>
                     ))}
                 </div>
 
-                <div className={styles.ctaWrapper}>
-                    <p className={styles.ctaText}>Planning a special occasion?</p>
-                    <Link to="/contact">
-                        <Button variant="primary">Enquire for Events</Button>
-                    </Link>
+                <div className={styles.ctaRow}>
+                    <p className={styles.ctaText}>Planning a special occasion? Let's make it memorable.</p>
+                    <a href="#contact">
+                        <Button variant="primary">Enquire Now</Button>
+                    </a>
                 </div>
             </div>
         </section>

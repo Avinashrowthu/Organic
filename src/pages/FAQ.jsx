@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaPlus, FaMinus } from 'react-icons/fa';
 import SectionHeader from '../components/SectionHeader';
-import SEO from '../components/SEO';
 import styles from './FAQ.module.css';
 
 const faqs = [
@@ -33,7 +32,6 @@ const FAQ = () => {
 
     return (
         <section className={styles.faqSection}>
-            <SEO title="FAQ" description="Frequently asked questions about Organic Strokes henna services and workshops. Learn about our certification, booking process, and more." />
             <div className={styles.container}>
                 <SectionHeader title="Common Questions" subtitle="Everything You Need to Know" />
 

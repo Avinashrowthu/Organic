@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaQuoteLeft, FaChevronLeft, FaChevronRight, FaStar } from 'react-icons/fa';
 import SectionHeader from '../components/SectionHeader';
-import SEO from '../components/SEO';
 import styles from './Testimonials.module.css';
 
 const testimonials = [
@@ -42,7 +41,6 @@ const Testimonials = () => {
 
     return (
         <section className={styles.testimonialSection}>
-            <SEO title="Testimonials" description="Read reviews from our happy brides, students, and clients. Organic Strokes is trusted for quality henna art and training." />
             <div className={styles.container}>
                 <SectionHeader title="Client Love" subtitle="What People Say" />
 

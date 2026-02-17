@@ -2,20 +2,12 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTimes } from 'react-icons/fa';
 import SectionHeader from '../components/SectionHeader';
-import SEO from '../components/SEO';
 import styles from './Gallery.module.css';
 
-// Placeholder data - in a real app, this would come from an API or file
-const galleryImages = [
-    { id: 1, category: 'Bridal', src: 'https://via.placeholder.com/400x600?text=Bridal+1' },
-    { id: 2, category: 'Arabic', src: 'https://via.placeholder.com/400x500?text=Arabic+1' },
-    { id: 3, category: 'Traditional', src: 'https://via.placeholder.com/400x400?text=Traditional+1' },
-    { id: 4, category: 'Student Work', src: 'https://via.placeholder.com/400x550?text=Student+1' },
-    { id: 5, category: 'Bridal', src: 'https://via.placeholder.com/400x650?text=Bridal+2' },
-    { id: 6, category: 'Hand & Leg', src: 'https://via.placeholder.com/400x450?text=Hand+Leg+1' },
-    { id: 7, category: 'Arabic', src: 'https://via.placeholder.com/400x500?text=Arabic+2' },
-    { id: 8, category: 'Student Work', src: 'https://via.placeholder.com/400x600?text=Student+2' },
-];
+// High-quality Unsplash images for a premium gallery
+import { GALLERY_IMAGES } from '../constants/images';
+
+const galleryImages = GALLERY_IMAGES;
 
 const categories = ['All', 'Bridal', 'Arabic', 'Traditional', 'Hand & Leg', 'Student Work'];
 
@@ -28,13 +20,23 @@ const Gallery = () => {
         : galleryImages.filter(img => img.category === selectedCategory);
 
     return (
-        <section className={styles.gallerySection}>
-            <SEO title="Gallery" description="Explore our portfolio of bridal mehndi, arabic designs, and student works. A showcase of precision and elegance." />
+        <section className={styles.gallerySection} id="gallery">
             <div className={styles.container}>
-                <SectionHeader title="Our Gallery" subtitle="A Glimpse of Our Art" />
+                {/* Header Grid Item */}
+                <div className={styles.headerWrapper}>
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className={styles.headerContent}
+                    >
+                        <span className={styles.eyebrow}>PORTFOLIO</span>
+                        <h2 className={styles.title}>Curated Gallery</h2>
+                    </motion.div>
+                </div>
 
-                {/* Filter Buttons */}
-                <div className={styles.filterContainer}>
+                {/* Filter - Spans all but centered */}
+                <div className={styles.filterWrapper}>
                     {categories.map(cat => (
                         <button
                             key={cat}
@@ -46,23 +48,24 @@ const Gallery = () => {
                     ))}
                 </div>
 
-                {/* Masonry Grid */}
+                {/* Grid - Spans all */}
                 <motion.div layout className={styles.galleryGrid}>
                     <AnimatePresence>
                         {filteredImages.map(image => (
                             <motion.div
                                 key={image.id}
                                 layout
-                                initial={{ opacity: 0, scale: 0.8 }}
+                                initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.8 }}
+                                exit={{ opacity: 0, scale: 0.9 }}
                                 transition={{ duration: 0.5 }}
                                 className={styles.gridItem}
                                 onClick={() => setSelectedImage(image)}
                             >
                                 <img src={image.src} alt={image.category} loading="lazy" />
                                 <div className={styles.overlay}>
-                                    <span>{image.category}</span>
+                                    <span className={styles.zoomIcon}>+</span>
+                                    <span className={styles.catLabel}>{image.category}</span>
                                 </div>
                             </motion.div>
                         ))}
@@ -81,9 +84,9 @@ const Gallery = () => {
                         >
                             <motion.div
                                 className={styles.modalContent}
-                                initial={{ y: -50, opacity: 0 }}
-                                animate={{ y: 0, opacity: 1 }}
-                                onClick={(e) => e.stopPropagation()} // Prevent close on content click
+                                initial={{ scale: 0.9, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                onClick={(e) => e.stopPropagation()}
                             >
                                 <button className={styles.closeBtn} onClick={() => setSelectedImage(null)}>
                                     <FaTimes />

@@ -1,119 +1,299 @@
 .workshopSection {
-    padding: 8rem 2rem 5rem;
-    background-color: var(--cream-bg);
-    min-height: 100vh;
+    padding: 6rem 2rem;
+    background-color: var(--soft-beige);
+    /* Distinct from pure white */
+    position: relative;
+    overflow: hidden;
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
 }
 
-.contentGrid {
+.contentWrapper {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: repeat(8, 1fr);
     gap: 4rem;
-    margin-top: 3rem;
     align-items: center;
 }
 
-.courseTitle {
-    font-size: 2.2rem;
-    color: var(--primary-brown);
+/* Text & Curriculum */
+.textContent {
+    grid-column: span 5;
+    order: 1;
+}
+
+/* Visual Side */
+.visualSide {
+    grid-column: span 3;
+    order: 2;
+    position: relative;
+}
+
+.eyebrow {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--text-light);
+    font-weight: 600;
+    display: block;
     margin-bottom: 1rem;
 }
 
-.courseDesc {
-    font-size: 1.1rem;
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    color: var(--primary-brown);
     margin-bottom: 2rem;
-    color: var(--text-dark);
 }
 
-.pointsList {
+.highlight {
+    font-style: italic;
+    color: var(--gold-accent);
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 3rem;
+    max-width: 90%;
+}
+
+/* Stats Row */
+.statsRow {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+.statCard {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    min-width: 140px;
+    border: 1px solid rgba(0, 0, 0, 0.02);
     display: flex;
     flex-direction: column;
-    gap: 1rem;
 }
 
-.pointItem {
+.statLabel {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.statValue {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-brown);
+    margin-bottom: 0.2rem;
+}
+
+.statSub {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* Curriculum Timeline */
+.curriculumTitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-brown);
+}
+
+.timeline {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid rgba(44, 24, 16, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.timelineItem {
+    position: relative;
+}
+
+.timelineMarker {
+    position: absolute;
+    left: -35px;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background: var(--primary-brown);
+    color: var(--white);
+    border-radius: 50%;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 3px solid var(--soft-beige);
+}
+
+.timelineContent h5 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--primary-brown);
     font-size: 1.1rem;
-    font-weight: 500;
+    margin-bottom: 0.3rem;
 }
 
-.icon {
-    color: var(--mehndi-green);
-    font-size: 1.2rem;
+.timelineContent p {
+    font-size: 0.95rem;
+    color: var(--text-light);
 }
 
-/* Card Styles */
-.card {
-    background: var(--white);
-    border-radius: 15px;
-    box-shadow: 0 10px 40px rgba(75, 46, 42, 0.1);
+/* Action Area */
+.actionArea {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.limitedSeats {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-light);
+}
+
+/* Visual Side */
+.visualSide {
+    position: relative;
+}
+
+.mainImageWrapper {
+    position: relative;
+    z-index: 2;
+    border-radius: 20px;
     overflow: hidden;
-    border: 1px solid rgba(196, 162, 77, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transform: rotate(2deg);
+    /* Artistic tilt */
+    transition: transform 0.5s ease;
 }
 
-.cardHeader {
-    background-color: var(--primary-brown);
-    padding: 1.5rem;
-    text-align: center;
+.mainImageWrapper:hover {
+    transform: rotate(0deg);
 }
 
-.cardHeader h4 {
-    color: var(--soft-beige);
-    margin: 0;
-    font-size: 1.4rem;
+.mainImage {
+    width: 100%;
+    height: 700px;
+    object-fit: cover;
 }
 
-.cardBody {
-    padding: 2rem;
+/* Badges */
+.certifiedBadge,
+.kitBadge {
+    position: absolute;
+    background: var(--white);
+    padding: 0.8rem 1.2rem;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    z-index: 5;
+    min-width: 160px;
+}
+
+.certifiedBadge {
+    top: 40px;
+    right: -30px;
+}
+
+.kitBadge {
+    bottom: 60px;
+    left: -40px;
+}
+
+.badgeIcon {
+    font-size: 1.5rem;
+}
+
+.certifiedBadge div,
+.kitBadge div {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    line-height: 1.2;
 }
 
-.detailRow {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-}
-
-.cardIcon {
-    color: var(--gold-accent);
-    font-size: 1.5rem;
-    margin-top: 0.2rem;
-}
-
-.detailRow strong {
-    display: block;
-    color: var(--primary-brown);
+.certifiedBadge strong,
+.kitBadge strong {
     font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    color: var(--primary-brown);
 }
 
-.detailRow p {
-    font-size: 1.1rem;
-    font-weight: 600;
+.certifiedBadge span,
+.kitBadge span {
+    font-size: 0.8rem;
+    color: var(--text-light);
 }
 
-.bookBtn {
-    width: 100%;
-    margin-top: 1rem;
+/* Decorative Circle */
+.decoCircle {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--gold-accent);
+    opacity: 0.1;
+    z-index: 1;
 }
 
-@media (max-width: 900px) {
-    .contentGrid {
+@media (max-width: 1024px) {
+    .contentWrapper {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: 4rem;
     }
 
-    .card {
-        max-width: 500px;
+    .textContent {
+        order: 1;
+    }
+
+    .visualSide {
+        order: 2;
+        max-width: 600px;
         margin: 0 auto;
+    }
+
+    .mainImage {
+        height: 500px;
+    }
+}
+
+@media (max-width: 600px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .statsRow {
+        flex-direction: column;
+    }
+
+    .certifiedBadge {
+        right: 10px;
+    }
+
+    .kitBadge {
+        left: 10px;
+    }
+
+    .actionArea {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
     }
 }

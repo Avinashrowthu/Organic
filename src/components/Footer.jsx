@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import styles from './Footer.module.css';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 
@@ -12,11 +11,11 @@ const Footer = () => {
                 </div>
 
                 <div className={styles.links}>
-                    <Link to="/gallery">Henna Art</Link>
+                    <a href="#gallery">Henna Art</a>
                     <span className={styles.separator}>|</span>
-                    <Link to="/workshops">Workshops</Link>
+                    <a href="#services">Workshops</a>
                     <span className={styles.separator}>|</span>
-                    <Link to="/events">Events</Link>
+                    <a href="#events">Events</a>
                 </div>
 
                 <div className={styles.social}>

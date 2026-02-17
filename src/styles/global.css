@@ -1,5 +1,16 @@
 @import './theme.css';
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    /* Offset for fixed navbar */
+}
+
+::selection {
+    background: var(--primary-brown);
+    color: var(--white);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -10,7 +21,8 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color: var(--cream-bg);
     color: var(--text-dark);
-    line-height: 1.6;
+    line-height: 1.8;
+    /* Increased line-height for better readability */
     -webkit-font-smoothing: antialiased;
 }
 

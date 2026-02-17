@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Navbar.module.css';
@@ -7,7 +6,6 @@ import styles from './Navbar.module.css';
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const location = useLocation();
 
     // Handle scroll effect
     useEffect(() => {
@@ -23,45 +21,44 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Close mobile menu on route change
-    useEffect(() => {
-        setIsOpen(false);
-    }, [location]);
-
     const toggleMenu = () => setIsOpen(!isOpen);
 
     const navLinks = [
-        { name: 'Home', path: '/' },
-        { name: 'About', path: '/about' },
-        { name: 'Workshops', path: '/workshops' },
-        { name: 'Artist', path: '/artist' },
-        { name: 'Gallery', path: '/gallery' },
-        { name: 'Events', path: '/events' },
-        { name: 'Contact', path: '/contact' },
+        { name: 'Home', path: '#home' },
+        { name: 'About', path: '#about' },
+        { name: 'Artist', path: '#artist' },
+        { name: 'Services', path: '#services' },
+        { name: 'Gallery', path: '#gallery' },
+        { name: 'Workshops', path: '#workshops' },
+        { name: 'Events', path: '#events' },
     ];
 
     return (
         <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
             <div className={styles.container}>
-                <Link to="/" className={styles.logo}>
-                    Organic Strokes
-                </Link>
+                {/* Logo Area */}
+                <a href="#home" className={styles.logo}>
+                    <span className={styles.logoText}>Organic</span>
+                    <span className={styles.logoAccent}>Strokes</span>
+                </a>
 
                 {/* Desktop Navigation */}
                 <nav className={styles.desktopNav}>
                     <ul className={styles.navLinks}>
                         {navLinks.map((link) => (
                             <li key={link.name}>
-                                <Link
-                                    to={link.path}
-                                    className={`${styles.navLink} ${location.pathname === link.path ? styles.active : ''}`}
-                                >
+                                <a href={link.path} className={styles.navLink}>
                                     {link.name}
-                                </Link>
+                                </a>
                             </li>
                         ))}
                     </ul>
                 </nav>
+
+                {/* CTA Button (Desktop) */}
+                <div className={styles.ctaWrapper}>
+                    <a href="#contact" className={styles.bookBtn}>Book Now</a>
+                </div>
 
                 {/* Mobile Menu Toggle */}
                 <button className={styles.menuToggle} onClick={toggleMenu} aria-label="Toggle menu">
@@ -69,28 +66,33 @@ const Navbar = () => {
                 </button>
             </div>
 
-            {/* Mobile Navigation */}
+            {/* Mobile NavigationOverlay */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
                         className={styles.mobileNav}
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
+                        initial={{ opacity: 0, x: '100%' }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: '100%' }}
+                        transition={{ type: "tween", duration: 0.4 }}
                     >
                         <ul className={styles.mobileLinks}>
                             {navLinks.map((link) => (
                                 <li key={link.name}>
-                                    <Link
-                                        to={link.path}
-                                        className={`${styles.mobileLink} ${location.pathname === link.path ? styles.activeMobile : ''}`}
+                                    <a
+                                        href={link.path}
+                                        className={styles.mobileLink}
                                         onClick={toggleMenu}
                                     >
                                         {link.name}
-                                    </Link>
+                                    </a>
                                 </li>
                             ))}
+                            <li>
+                                <a href="#contact" className={styles.mobileCta} onClick={toggleMenu}>
+                                    Book Appointment
+                                </a>
+                            </li>
                         </ul>
                     </motion.div>
                 )}

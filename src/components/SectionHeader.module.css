@@ -19,20 +19,26 @@
 }
 
 .title {
-    font-size: 2.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
     color: var(--primary-brown);
     margin-bottom: 0.5rem;
+    font-weight: 600;
 }
 
 .subtitle {
-    font-size: 1.1rem;
-    color: var(--text-dark);
-    opacity: 0.8;
-    max-width: 600px;
+    font-size: 0.9rem;
+    color: var(--gold-accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    font-family: 'Poppins', sans-serif;
 }
 
 .underline {
-    height: 3px;
-    background-color: var(--gold-accent);
+    height: 1px;
+    background-color: var(--primary-brown);
     margin-top: 1rem;
+    opacity: 0.5;
 }

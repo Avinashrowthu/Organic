@@ -1,79 +1,177 @@
 .eventsSection {
-    padding: 8rem 2rem 5rem;
+    padding: 8rem 2rem;
     background-color: var(--soft-beige);
     min-height: 100vh;
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
-}
-
-.grid {
+    width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(8, 1fr);
     gap: 2rem;
-    margin-top: 3rem;
 }
 
+/* Header */
+.headerRow {
+    grid-column: span 8;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.eyebrow {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: var(--primary-brown);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--primary-brown);
+    margin: 0;
+}
+
+/* Grid Row for Cards */
+.gridRow {
+    grid-column: span 8;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 2rem;
+}
+
+.cardWrapper {
+    grid-column: span 4;
+    /* 2 cards per row on 8 col grid */
+}
+
+@media (max-width: 1024px) {
+    .gridRow {
+        grid-template-columns: repeat(1, 1fr);
+        /* Stack on tablet/mobile */
+    }
+
+    .cardWrapper {
+        grid-column: span 1;
+    }
+}
+
+/* Card Styling */
 .card {
     background: var(--white);
-    padding: 2.5rem 1.5rem;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-    border: 1px solid transparent;
-    transition: all 0.3s ease;
+    height: 100%;
+    transition: transform 0.4s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
 }
 
 .card:hover {
-    border-color: var(--gold-accent);
-    box-shadow: 0 10px 30px rgba(196, 162, 77, 0.15);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
 }
 
-.iconWrapper {
-    font-size: 2.5rem;
-    color: var(--primary-brown);
-    margin-bottom: 1.5rem;
-    background-color: var(--soft-beige);
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
+.imageBox {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.eventImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card:hover .eventImage {
+    transform: scale(1.1);
+}
+
+.cardBody {
+    padding: 2.5rem;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: auto;
-    margin-right: auto;
-    transition: transform 0.3s ease;
+    flex-direction: column;
+    flex-grow: 1;
+    position: relative;
 }
 
-.card:hover .iconWrapper {
-    transform: rotateY(180deg);
-    background-color: var(--primary-brown);
-    color: var(--white);
+.cardNum {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.05);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
 }
 
 .cardTitle {
     font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     margin-bottom: 1rem;
-    color: var(--text-dark);
+    color: var(--primary-brown);
 }
 
 .cardDesc {
-    color: var(--text-dark);
-    opacity: 0.8;
-    line-height: 1.6;
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
 }
 
-.ctaWrapper {
+.cardLine {
+    height: 2px;
+    width: 40px;
+    background: var(--gold-accent);
+    margin-top: auto;
+    transition: width 0.3s ease;
+}
+
+.card:hover .cardLine {
+    width: 100%;
+}
+
+/* CTA Row */
+.ctaRow {
+    grid-column: span 12;
     text-align: center;
-    margin-top: 5rem;
+    margin-top: 4rem;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .ctaText {
-    font-size: 1.5rem;
     font-family: 'Playfair Display', serif;
-    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
     color: var(--primary-brown);
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .cardWrapper {
+        grid-column: span 6;
+        /* 2 per row */
+    }
+}
+
+@media (max-width: 600px) {
+    .cardWrapper {
+        grid-column: span 12;
+        /* 1 per row */
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
 }
