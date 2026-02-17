@@ -23,39 +23,104 @@
     z-index: 10;
 }
 
-/* Left Side Content */
-.contentLeft {
-    grid-column: span 4;
-    padding-left: 2rem;
+/* Decorations */
+.decorationsContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    /* Behind content */
+}
+
+.mandalaWrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Center behind text */
+    transform: translate(-50%, -50%);
+    width: 900px;
+    /* Larger size */
+    height: 900px;
+    opacity: 0.15;
+    /* Subtle */
+}
+
+.mandalaSvg {
+    width: 100%;
+    height: 100%;
+    color: var(--gold-accent);
+    animation: rotateMandala 60s linear infinite;
+}
+
+@keyframes rotateMandala {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.floatingPetal1 {
+    position: absolute;
+    top: 20%;
+    right: 25%;
+    z-index: 2;
+}
+
+.floatingPetal2 {
+    position: absolute;
+    bottom: 25%;
+    left: 20%;
+    z-index: 2;
+}
+
+/* Centered Content */
+.contentCenter {
+    grid-column: span 8;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
+    /* Center horizontally */
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    margin-top: -50px;
+    /* Slight offset up for balance */
 }
 
 .eyebrow {
     font-family: 'Poppins', sans-serif;
-    font-size: 0.9rem;
-    letter-spacing: 4px;
+    font-size: 1rem;
+    letter-spacing: 6px;
     color: var(--gold-accent);
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
     display: block;
     font-weight: 500;
 }
 
 .title {
     font-family: 'Playfair Display', serif;
-    font-size: 6rem;
+    font-size: 8rem;
+    /* Larger title */
     line-height: 0.9;
     font-weight: 700;
-    margin-bottom: 2rem;
+    margin-bottom: 3rem;
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
 .titleLine {
     display: block;
     color: var(--white);
+    position: relative;
 }
 
 .titleLineAccent {
@@ -63,23 +128,22 @@
     color: var(--gold-accent);
     font-style: italic;
     font-family: 'Cormorant Garamond', serif;
-    /* Or keep Playfair but different weight */
-    margin-left: 2rem;
+    margin-top: 0.5rem;
 }
 
 .description {
     font-family: 'Poppins', sans-serif;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     line-height: 1.8;
-    color: rgba(255, 255, 255, 0.8);
-    max-width: 450px;
-    margin-bottom: 2.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+    margin-bottom: 3.5rem;
     font-weight: 300;
 }
 
 .ctaGroup {
     display: flex;
-    gap: 1.5rem;
+    gap: 2rem;
 }
 
 .galleryBtn {
@@ -93,73 +157,10 @@
     color: var(--primary-brown) !important;
 }
 
-/* Right Side Image */
-.imageWrapper {
-    width: 100%;
-    height: 85vh;
-    position: relative;
-    border-radius: 300px 300px 0 0;
-    /* Arch Shape */
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.heroImage {
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    transform: scale(1.05);
-    /* Slight zoom */
-    transition: transform 0.5s ease;
-}
-
-.imageWrapper:hover .heroImage {
-    transform: scale(1.1);
-}
-
-.imageOverlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 30%;
-    background: linear-gradient(to top, rgba(44, 24, 16, 0.8), transparent);
-    z-index: 1;
-}
-
-/* Floating Badge */
-.badge {
-    position: absolute;
-    bottom: 50px;
-    left: -40px;
-    width: 120px;
-    height: 120px;
-    background: var(--white);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-}
-
-.badgeText {
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: var(--primary-brown);
-    text-align: center;
-    text-transform: uppercase;
-    line-height: 1.4;
-    padding: 10px;
-}
-
 /* Sidebar */
 .sidebar {
     position: absolute;
-    left: 0;
+    left: 40px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
@@ -226,23 +227,22 @@
         text-align: center;
     }
 
-    .contentLeft {
+    .contentCenter {
         grid-column: span 1;
         padding-left: 0;
         align-items: center;
         margin-bottom: 2rem;
+        margin-top: 0;
     }
 
     .title {
-        font-size: 4rem;
+        font-size: 5rem;
         align-items: center;
     }
 
-    .titleLineAccent {
-        margin-left: 0;
-    }
-
     .description {
+        font-size: 1rem;
+        max-width: 90%;
         margin: 0 auto 2.5rem;
     }
 
@@ -250,11 +250,12 @@
         justify-content: center;
     }
 
-    .imageWrapper {
-        grid-column: span 1;
-        height: 60vh;
-        /* Adjust height for tablet */
-        border-radius: 200px 200px 0 0;
+    .mandalaWrapper {
+        width: 600px;
+        height: 600px;
+        left: 50%;
+        top: 20%;
+        opacity: 0.15;
     }
 
     .sidebar {
@@ -265,26 +266,24 @@
 
 @media (max-width: 768px) {
     .hero {
-        padding: 5rem 1.5rem 2rem;
+        padding: 6rem 1.5rem 2rem;
     }
 
     .title {
-        font-size: 3rem;
+        font-size: 3.5rem;
     }
 
-    .imageWrapper {
-        height: 50vh;
-        border-radius: 150px 150px 0 0;
+    .mandalaWrapper {
+        width: 400px;
+        height: 400px;
+        top: 30%;
+        opacity: 0.1;
     }
 
-    .badge {
-        width: 80px;
-        height: 80px;
-        left: 10px;
-        bottom: 10px;
-    }
-
-    .badgeText {
-        font-size: 0.6rem;
+    .ctaGroup {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        max-width: 300px;
     }
 }
